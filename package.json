@@ -1,0 +1,37 @@
+{
+    "name": "scratch-new-file",
+    "displayName": "Scratch New File",
+    "description": "新建 tab 时直接创建并打开真实文件，避免 untitled 草稿与 hot-exit 备份",
+    "publisher": "local",
+    "version": "0.0.1",
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "main": "./extension.js",
+    "activationEvents": [
+        "onCommand:scratch.newFile"
+    ],
+    "contributes": {
+        "commands": [
+            {
+                "command": "scratch.newFile",
+                "title": "Scratch: New File"
+            }
+        ],
+        "configuration": {
+            "title": "Scratch New File",
+            "properties": {
+                "scratch.newFileDir": {
+                    "type": "string",
+                    "default": "",
+                    "description": "新建 tab 落盘的绝对根目录，留空则使用 ~/Doc/vscode"
+                },
+                "scratch.newFilePathTemplate": {
+                    "type": "string",
+                    "default": "${date}/${time}.txt",
+                    "description": "相对根目录的路径模板，支持 ${date}(yyyyMMdd)、${time}(HHmmss)、${datetime}(yyyyMMdd-HHmmss)"
+                }
+            }
+        }
+    }
+}
